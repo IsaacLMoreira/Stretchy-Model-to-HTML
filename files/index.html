@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StretchyModel – demo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+    /* o componente ocupa o tamanho que você der a ele */
+    stretchy-model { display: block; width: 100%; max-width: 600px; height: 420px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <h1>Puxe o modelo e solte</h1>
+
+  <!-- sem src, aparece a cabeça de exemplo; com src="meu-rosto.glb", aparece o seu modelo -->
+  <stretchy-model></stretchy-model>
+
+  <!-- a ordem importa: Three.js, carregador de .glb, depois o componente.
+       Usa a cópia local (vendor/three/); se ela não existir, cai para o CDN. -->
+  <script src="vendor/three/three.min.js"></script>
+  <script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+  <script src="vendor/three/GLTFLoader.js"></script>
+  <script>window.THREE.GLTFLoader || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"><\/script>')</script>
+  <script src="stretchy-model.js"></script>
+</body>
+</html>
